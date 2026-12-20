@@ -8,6 +8,9 @@
 
 <img src="assets/hero.svg" alt="Muse connected to a PC" width="860">
 
+> **Jump straight to your system:** [🪟 Windows](#windows) · [🟠 Ubuntu-based](#ubuntu-based) · [🔵 Debian](#debian) · [🏹 Arch-based](#arch-based)
+
+
 </div>
 
 A practical, secure guide to connecting **Muse** to your computer so it can work on it directly through your private Tailscale network and public-key SSH.
@@ -17,6 +20,18 @@ A practical, secure guide to connecting **Muse** to your computer so it can work
 Once connected, Muse can install programs, customize the desktop, fix problems, organize files, and help with projects and video editing directly on the PC, as long as it stays on and online.
 
 <img src="assets/connection-diagram.svg" alt="Connection diagram" width="860">
+
+## 🧰 What will you need? / Required tools
+
+| Tool | Why? |
+|---|---|
+| **Muse** | The assistant that will work on your computer |
+| **A Tailscale account** | To connect Muse and your PC on a private, secure network |
+| **A computer** | Windows, Ubuntu-based, Debian, or Arch-based, kept powered on |
+| **An internet connection** | Required to keep the connection active |
+| **An SSH server** | So Muse can access the PC securely |
+| **Muse’s public key** | Added to `authorized_keys` — never the private key |
+| **Admin / sudo rights** | To install Tailscale and SSH and enable the services |
 
 ## 🗺️ OS / Supported systems
 
@@ -35,6 +50,8 @@ Once connected, Muse can install programs, customize the desktop, fix problems, 
 3. Add Muse’s public key.
 4. Keep the computer on and connected to the internet.
 
+<a id="windows"></a>
+
 ## 🪟 Windows
 
 Install Tailscale from the official website, enable OpenSSH Server in **Settings → System → Optional features**, then run in PowerShell as administrator:
@@ -43,6 +60,8 @@ Install Tailscale from the official website, enable OpenSSH Server in **Settings
 Start-Service sshd
 Set-Service -Name sshd -StartupType Automatic
 ```
+
+<a id="ubuntu-based"></a>
 
 ## 🟠 Ubuntu-based
 
@@ -55,6 +74,8 @@ sudo systemctl enable --now ssh
 sudo ufw allow ssh
 ```
 
+<a id="debian"></a>
+
 ## 🔵 Debian
 
 ```bash
@@ -64,6 +85,8 @@ sudo apt update
 sudo apt install -y openssh-server
 sudo systemctl enable --now ssh
 ```
+
+<a id="arch-based"></a>
 
 ## 🏹 Arch-based
 

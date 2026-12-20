@@ -10,6 +10,9 @@
 
 <img src="assets/hero.svg" alt="Muse connected to a PC" width="860">
 
+> **انتقل مباشرة إلى نظامك:** [🪟 Windows](#windows) · [🟠 Ubuntu-based](#ubuntu-based) · [🔵 Debian](#debian) · [🏹 Arch-based](#arch-based)
+
+
 </div>
 
 دليل عملي وآمن لربط **Muse** بحاسوبك حتى يعمل عليه مباشرة عبر شبكة Tailscale الخاصة واتصال SSH بالمفتاح العمومي.
@@ -19,6 +22,18 @@
 بعد الربط يستطيع Muse تثبيت البرامج، ضبط المظهر، إصلاح المشاكل، تنظيم الملفات والمساعدة في المشاريع والمونتاج مباشرة على الحاسوب، بشرط بقائه مشغّلاً ومتصلاً بالإنترنت.
 
 <img src="assets/connection-diagram.svg" alt="Connection diagram" width="860">
+
+## 🧰 شنو غادي تحتاج؟ / الأدوات اللازمة
+
+| الأداة | علاش؟ |
+|---|---|
+| **Muse** | المساعد اللي غادي يخدم على الحاسوب |
+| **حساب Tailscale** | باش يربط Muse والحاسوب في شبكة خاصة وآمنة |
+| **الحاسوب** | Windows أو Ubuntu-based أو Debian أو Arch-based، ويبقى شاعل |
+| **اتصال بالإنترنت** | ضروري لبقاء الربط خدام |
+| **SSH Server** | باش يدخل Muse للحاسوب بطريقة آمنة |
+| **المفتاح العمومي ديال Muse** | كيتزاد في `authorized_keys` — ماشي المفتاح الخاص |
+| **صلاحيات admin / sudo** | باش تثبت Tailscale وSSH وتفعّل الخدمات |
 
 ## 🗺️ OS / الأنظمة المدعومة
 
@@ -37,6 +52,8 @@
 3. أضف المفتاح العمومي الخاص بـ Muse.
 4. أبقِ الحاسوب مشغّلاً ومتصلاً بالإنترنت.
 
+<a id="windows"></a>
+
 ## 🪟 Windows
 
 ثبّت Tailscale من الموقع الرسمي، ثم فعّل OpenSSH Server من **Settings → System → Optional features**، ونفّذ في PowerShell كمسؤول:
@@ -45,6 +62,8 @@
 Start-Service sshd
 Set-Service -Name sshd -StartupType Automatic
 ```
+
+<a id="ubuntu-based"></a>
 
 ## 🟠 Ubuntu-based
 
@@ -57,6 +76,8 @@ sudo systemctl enable --now ssh
 sudo ufw allow ssh
 ```
 
+<a id="debian"></a>
+
 ## 🔵 Debian
 
 ```bash
@@ -66,6 +87,8 @@ sudo apt update
 sudo apt install -y openssh-server
 sudo systemctl enable --now ssh
 ```
+
+<a id="arch-based"></a>
 
 ## 🏹 Arch-based
 

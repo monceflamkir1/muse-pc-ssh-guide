@@ -8,6 +8,9 @@
 
 <img src="assets/hero.svg" alt="Muse connected to a PC" width="860">
 
+> **Aller directement à votre système :** [🪟 Windows](#windows) · [🟠 Ubuntu-based](#ubuntu-based) · [🔵 Debian](#debian) · [🏹 Arch-based](#arch-based)
+
+
 </div>
 
 Guide pratique et sécurisé pour connecter **Muse** à votre ordinateur afin qu’il puisse y travailler directement via le réseau privé Tailscale et SSH par clé publique.
@@ -17,6 +20,18 @@ Guide pratique et sécurisé pour connecter **Muse** à votre ordinateur afin qu
 Une fois connecté, Muse peut installer des programmes, personnaliser l’apparence, corriger des problèmes, organiser des fichiers et aider sur des projets et du montage directement sur le PC, tant qu’il reste allumé et connecté à Internet.
 
 <img src="assets/connection-diagram.svg" alt="Connection diagram" width="860">
+
+## 🧰 De quoi aurez-vous besoin ? / Outils nécessaires
+
+| Outil | Pourquoi ? |
+|---|---|
+| **Muse** | L’assistant qui travaillera sur l’ordinateur |
+| **Un compte Tailscale** | Pour relier Muse et le PC dans un réseau privé sécurisé |
+| **Un ordinateur** | Windows, Ubuntu-based, Debian ou Arch-based, qui reste allumé |
+| **Une connexion Internet** | Indispensable pour garder la connexion active |
+| **Un serveur SSH** | Pour permettre à Muse d’accéder au PC en sécurité |
+| **La clé publique de Muse** | À ajouter dans `authorized_keys` — jamais la clé privée |
+| **Des droits admin / sudo** | Pour installer Tailscale et SSH et activer les services |
 
 ## 🗺️ OS / Systèmes pris en charge
 
@@ -35,6 +50,8 @@ Une fois connecté, Muse peut installer des programmes, personnaliser l’appare
 3. Ajoutez la clé publique de Muse.
 4. Gardez le PC allumé et connecté à Internet.
 
+<a id="windows"></a>
+
 ## 🪟 Windows
 
 Installez Tailscale depuis le site officiel, activez OpenSSH Server dans **Settings → System → Optional features**, puis exécutez dans PowerShell en administrateur :
@@ -43,6 +60,8 @@ Installez Tailscale depuis le site officiel, activez OpenSSH Server dans **Setti
 Start-Service sshd
 Set-Service -Name sshd -StartupType Automatic
 ```
+
+<a id="ubuntu-based"></a>
 
 ## 🟠 Ubuntu-based
 
@@ -55,6 +74,8 @@ sudo systemctl enable --now ssh
 sudo ufw allow ssh
 ```
 
+<a id="debian"></a>
+
 ## 🔵 Debian
 
 ```bash
@@ -64,6 +85,8 @@ sudo apt update
 sudo apt install -y openssh-server
 sudo systemctl enable --now ssh
 ```
+
+<a id="arch-based"></a>
 
 ## 🏹 Arch-based
 
